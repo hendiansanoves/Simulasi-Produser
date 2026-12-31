@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Produser: 7 Hari Syuting</title>
+<meta name="description" content="Permainan manajemen produksi film, Broadcasting dan Perfilman SMK Negeri 7 Surakarta.">
+<meta name="theme-color" content="#16201e">
+<link rel="icon" href="img/ikon-192.png">
+<link rel="apple-touch-icon" href="img/ikon-192.png">
+<link rel="stylesheet" href="huruf/huruf.css">
+<link rel="stylesheet" href="gaya.css">
+</head>
+<body>
+<canvas id="gl" aria-label="Lokasi syuting dalam 3D"></canvas>
+
+<section id="lMuat"><img src="img/logo-smkn7.png" alt="Logo SMK Negeri 7 Surakarta" width="96" height="94"><p><b>SMK Negeri 7 Surakarta</b><br>Broadcasting dan Perfilman</p><div class="palang"><i id="palang"></i></div><p id="kiat" role="status">Menyiapkan lokasi…</p></section>
+
+<section id="lAwal" hidden>
+  <header><img src="img/logo-smkn7.png" alt="Logo SMK Negeri 7 Surakarta" width="54" height="53"><p><b>SMK Negeri 7 Surakarta</b><br>Broadcasting dan Perfilman</p></header>
+  <div class="papan"><h1><span>Produser</span>7 Hari Syuting</h1><p>Selamat datang. Kamu punya satu naskah, dana terbatas, dan tujuh hari. Selesaikan filmnya.</p>
+  <form id="form"><label>Nama lengkap<input id="nama" maxlength="40" autocomplete="off" placeholder="contoh: Dimas Prasetyo" required></label><label>Kelas<input id="kelas" maxlength="20" autocomplete="off" placeholder="contoh: XI BP 1" required></label><button class="utama" id="mulai" disabled>Mulai produksi</button></form></div>
+  <p class="kredit">Pengembang: <b>Noves Hendiansa, S.Sn.</b> <span id="info"></span></p>
+</section>
+
+<section id="lFilm" class="hal" hidden>
+  <header><div><h2>Pilih naskah</h2><p id="siswa"></p></div><nav><button id="bCara">Cara bermain</button><button id="bLapor">Laporan</button><button id="bLayar">Layar penuh</button><button id="bKeluar">Halaman awal</button></nav></header>
+  <ol id="film"></ol>
+</section>
+
+<section id="lSiap" class="hal" hidden>
+  <header><div><h2 id="sJudul"></h2><p id="sKet"></p></div><nav><button id="sKembali">Ganti naskah</button></nav></header>
+  <div id="siapIsi"></div>
+  <footer><p id="sDana" role="status"></p><button class="utama" id="sLanjut">Susun jadwal</button></footer>
+</section>
+
+<section id="lJadwal" class="hal" hidden>
+  <header><div><h2 id="jJudul"></h2><p id="jKet"></p></div><dl id="jAngka"></dl><nav><button id="bSaran">Isi otomatis</button><button id="bNaskah">Naskah</button><button id="bMenuJ">Menu</button></nav></header>
+  <div id="papan"><section id="kotakBelum"><h3>Belum dijadwalkan</h3><ol id="belum" data-h="0"></ol></section><div id="minggu"></div></div>
+  <footer><p id="jPesan" role="status"></p><button id="bCek">Periksa jadwal</button><button class="utama" id="bHari"></button></footer>
+</section>
+
+<main id="hud" hidden>
+  <section id="lembar"><header><p id="hHari"></p><b id="jam"></b></header><ol id="hAdegan"></ol><dl id="hAngka"></dl><footer><button id="bCepat" aria-pressed="false">Percepat</button><button id="bJeda" aria-pressed="false">Jeda</button><button id="bMenu">Menu</button></footer></section>
+  <div id="kabar"><p id="kT" role="status"></p><i><b id="kP"></b></i></div>
+  <section id="kartu" hidden role="dialog" aria-labelledby="cJudul"><p id="cDiv"></p><h2 id="cJudul"></h2><p id="cIsi"></p><div id="cPil"></div></section>
+</main>
+
+<section id="lHasil" class="hal" hidden><header><div><h2 id="rJudul"></h2><p id="rKet"></p></div><nav><button id="rPdf" class="utama">Unduh PDF</button><button id="rLagi">Pilih naskah lain</button></nav></header><div id="rIsi"></div></section>
+
+<section id="lPanel" class="panel" hidden><div class="kotak" id="kotak" role="dialog" aria-labelledby="pJudul"><header><h2 id="pJudul"></h2><button id="pTutup">Tutup</button></header><div id="pIsi"></div><footer id="pAksi"></footer></div></section>
+<p id="pesan" role="status" hidden></p>
+<section id="lPutar"><svg viewBox="0 0 120 80" width="120" aria-hidden="true"><rect x="8" y="16" width="30" height="54" rx="5" fill="none" stroke="currentColor" stroke-width="3" opacity=".4"/><rect x="58" y="34" width="54" height="30" rx="5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M42 20c14-8 30-6 40 6m0-10v10H72" fill="none" stroke="currentColor" stroke-width="3"/></svg><p>Putar HP ke posisi mendatar supaya papan jadwalnya terlihat.</p></section>
+
+<script src="pustaka/three.min.js"></script>
+<script src="dasar.js"></script>
+<script src="barang.js"></script>
+<script src="tokoh.js"></script>
+<script src="film.js"></script>
+<script src="produser.js"></script>
+<script src="adegan.js"></script>
+<script src="suara.js"></script>
+<script src="main.js"></script>
+<script src="offline.js"></script>
+</body>
+</html>
